@@ -1,0 +1,336 @@
+body {
+    margin: 0;
+    background: #2c1e14;
+    font-family: 'Georgia', serif;
+    color: #f4e4bc;
+    overflow: hidden;
+}
+
+.library-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+.title {
+    font-size: 2.5rem;
+    margin-bottom: 80px;
+    text-shadow: 2px 2px 5px #000;
+}
+
+.shelf {
+    width: 600px;
+    height: 20px;
+    background: #4a3424;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    position: relative;
+}
+
+.shelf-book {
+    width: 50px;
+    height: 200px;
+    bottom: 20px;
+    position: absolute;
+    cursor: grab;
+    border-radius: 3px;
+    box-shadow: -5px 0 10px rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+.shelf-book:active { cursor: grabbing; }
+.shelf-book:hover { transform: translateY(-10px); }
+
+.red-book { background: #8b1010; left: 150px; }
+.blue-book { background: #1034a6; right: 150px; }
+
+.spine-text {
+    transform: rotate(-90deg);
+    white-space: nowrap;
+    font-weight: bold;
+    color: #ffd700;
+}
+
+#reading-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 1;
+    transition: opacity 0.5s;
+    perspective: 1500px;
+}
+
+#reading-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.close-btn {
+    position: absolute;
+    top: 30px;
+    padding: 10px 20px;
+    font-size: 1.1rem;
+    background: #f4e4bc;
+    color: #2c1e14;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    z-index: 1001;
+}
+
+.reading-book {
+    width: 480px;
+    height: 650px;
+    position: relative;
+    transform: scale(0.8);
+    transition: transform 0.8s ease-out;
+}
+
+#reading-overlay:not(.hidden) .reading-book {
+    transform: scale(1);
+}
+
+.book-cover {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-origin: left center;
+    transition: transform 1.5s cubic-bezier(0.645, 0.045, 0.355, 1);
+    transform-style: preserve-3d;
+    z-index: 2;
+}
+
+.cover-front, .cover-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 0 10px 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cover-front {
+    background: #8b1010;
+    color: #ffd700;
+    border-left: 15px solid rgba(0,0,0,0.4);
+    box-shadow: 10px 10px 20px rgba(0,0,0,0.5);
+}
+
+.cover-back {
+    background: #e8dcc4;
+    transform: rotateY(180deg);
+}
+
+.left-page-content {
+    width: 100%;
+    height: 100%;
+    padding: 30px;
+    box-sizing: border-box;
+    background: #e8dcc4;
+    border-radius: 10px 0 0 10px;
+    box-shadow: inset -5px 0 15px rgba(0,0,0,0.1);
+    color: #2c1e14;
+    overflow-y: auto;
+}
+
+.book-cover.open {
+    transform: rotateY(-160deg);
+}
+
+.book-page {
+    position: absolute;
+    width: 98%;
+    height: 98%;
+    top: 1%; left: 1%;
+    background: #f4e4bc;
+    color: #333;
+    z-index: 1;
+    border-radius: 0 8px 8px 0;
+    padding: 30px;
+    box-sizing: border-box;
+    box-shadow: inset 5px 0 15px rgba(0,0,0,0.2);
+}
+
+.content-area {
+    margin-top: 20px;
+    height: 85%;
+    border: 2px dashed #b5a682;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    justify-content: center;
+}
+
+input[type="text"] {
+    padding: 8px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #8b1010;
+    color: #333;
+    font-size: 1rem;
+    font-family: inherit;
+    outline: none;
+    width: 50%;
+}
+
+.action-btn {
+    background: #8b1010;
+    color: #f4e4bc;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.action-btn:hover { background: #5a0a0a; }
+
+.freq-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+}
+
+.freq-table th, .freq-table td {
+    border: 1px solid #b5a682;
+    padding: 5px;
+    text-align: center;
+}
+
+.freq-table th { background: rgba(139, 16, 16, 0.1); }
+
+#huffman-tree-container {
+    width: 100%;
+    height: 350px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border: 1px solid rgba(139, 16, 16, 0.3);
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 5px;
+}
+
+.node-circle {
+    fill: #f4e4bc;
+    stroke: #8b1010;
+    stroke-width: 3;
+}
+
+.node-text {
+    fill: #2c1e14;
+    font-size: 16px;
+    font-weight: bold;
+    text-anchor: middle;
+    alignment-baseline: middle;
+}
+
+.edge-line {
+    stroke: #8b1010;
+    stroke-width: 2.5;
+}
+
+.edge-label {
+    fill: #1034a6;
+    font-size: 14px;
+    font-weight: bold;
+    background: #f4e4bc;
+}
+
+#huffman-output-container {
+    margin-top: 15px;
+    padding: 10px;
+    background: rgba(0,0,0,0.05);
+    border-left: 4px solid #8b1010;
+    font-family: monospace;
+    word-break: break-all;
+}
+
+.decode-btn { background: #1034a6; }
+.decode-btn:hover { background: #0a206a; }
+
+#huffman-decode-container {
+    margin-top: 15px;
+    padding: 10px;
+    background: rgba(16, 52, 166, 0.1);
+    border-left: 4px solid #1034a6;
+    font-family: monospace;
+    font-size: 1.2rem;
+    color: #ffd700;
+}
+
+.highlight-node {
+    fill: #ffd700 !important;
+    stroke: #ff4500 !important;
+    transition: all 0.3s ease;
+}
+
+.highlight-edge {
+    stroke: #ffd700 !important;
+    stroke-width: 4 !important;
+    transition: all 0.3s ease;
+}
+
+#lzw-input { border-bottom-color: #1034a6; }
+
+.lzw-layout {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+    align-items: flex-start;
+}
+
+.lzw-dict-section { flex: 1; }
+
+.table-scroll {
+    max-height: 250px;
+    overflow-y: auto;
+    border: 1px solid #b5a682;
+}
+
+.lzw-output-section { flex: 1; }
+
+.lzw-info-box {
+    background: rgba(16, 52, 166, 0.1);
+    border-left: 4px solid #1034a6;
+    padding: 10px;
+    font-weight: bold;
+    color: #333;
+    min-height: 20px;
+}
+
+.lzw-code-box {
+    background: rgba(0,0,0,0.05);
+    padding: 15px;
+    min-height: 100px;
+    border: 2px dashed #1034a6;
+    font-size: 1.2rem;
+    font-family: monospace;
+    color: #1034a6;
+    word-break: break-all;
+}
+
+.flash-row {
+    background-color: #ffd700 !important;
+    transition: background-color 0.5s;
+}

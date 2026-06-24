@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Algoritma Kütüphanesi</title>
+    <link rel="stylesheet" href="index_css.css">
+    <script language="javascript" src="index_js.js"></script>
+</head>
+<body>
+    <center>
+    <h1 class="title" style="padding-top: 100px;">Veri Sıkıştırma Arşivi</h1></center>
+    <div class="library-container">
+        <div class="shelf">
+            <div class="shelf-book red-book" onclick="takeBook('huffman')">
+                <span class="spine-text">Huffman Coding</span>
+            </div>
+            <div class="shelf-book blue-book" onclick="takeBook('lzw')">
+                <span class="spine-text">LZW Algoritması</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="reading-overlay" class="hidden">
+        <button class="close-btn" onclick="putBack()">Kitabı Kapat ve Rafa Koy</button>
+        
+        <div class="reading-book" id="active-book">
+            
+            <div class="book-cover" id="active-cover">
+                <div class="cover-front" id="cover-front-design">
+                    <h2 id="cover-title">Başlık</h2>
+                </div>
+                
+                <div class="cover-back">
+                    <div class="left-page-content">
+                        <h3 id="left-page-title" style="color: #8b1010; border-bottom: 2px solid #8b1010; padding-bottom: 5px;">Teorik Bilgi</h3>
+                        <div id="left-page-info" style="margin-top: 15px; font-size: 1.1rem; line-height: 1.6;">
+                            Bilgiler yükleniyor...
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="book-page">
+                <h3 id="page-title">İçerik</h3>
+                <div id="page-content" class="content-area">
+                    
+                    <div id="huffman-app" style="display: none;">
+                        <p>Sıkıştırılacak metni girin. Sol dallar '0', sağ dallar '1' alacaktır.</p>
+                        <div class="controls">
+                            <input type="text" id="huffman-input" value="nisa" placeholder="Metin girin...">
+                            <button class="action-btn" id="compress-btn" onclick="runHuffman()">Sıkıştır</button>
+                            <button class="action-btn decode-btn" id="decode-btn" onclick="decodeHuffman()" style="display: none;">Şifreyi Çöz</button>
+                        </div>
+                        
+                        <div class="results-area">
+                            <div id="huffman-table-container"></div>
+                            <div id="huffman-tree-container">
+                                <svg id="tree-svg" width="100%" height="350"></svg>
+                            </div>
+                            <div id="huffman-output-container"></div>
+                            <div id="huffman-decode-container" style="display: none;"></div>
+                        </div>
+                    </div>
+
+                    <div id="lzw-app" style="display: none;">
+                        <p>Metin karakter karakter okunur, yeni heceler "Sözlük" tablosuna eklenir.</p>
+                        <div class="controls">
+                            <input type="text" id="lzw-input" value="ABABABA" placeholder="Metin girin...">
+                            <button class="action-btn" id="lzw-compress-btn" onclick="runLZW()" style="background: #1034a6;">Adım Adım Sıkıştır</button>
+                        </div>
+                        
+                        <div class="results-area">
+                            <div id="lzw-step-info" class="lzw-info-box">Sıkıştırma bekleniyor...</div>
+                            
+                            <div class="lzw-layout">
+                                <div class="lzw-dict-section">
+                                    <h4 style="color: #1034a6;">Sözlük (Dictionary)</h4>
+                                    <div class="table-scroll">
+                                        <table class="freq-table" id="lzw-dict-table">
+                                            </table>
+                                    </div>
+                                </div>
+                                
+                                <div class="lzw-output-section">
+                                    <h4 style="color: #1034a6;">Çıktı (Output)</h4>
+                                    <div id="lzw-output-box" class="lzw-code-box"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
